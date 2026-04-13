@@ -13,6 +13,7 @@ Then add to Claude desktop config (see README.md).
 
 import json
 import re
+import asyncio
 from typing import Any
 
 from google.cloud import bigquery
