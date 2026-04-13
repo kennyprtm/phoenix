@@ -208,6 +208,10 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
 # Entry point
 # ---------------------------------------------------------------------------
 
+async def main():
+    # Await the stdio server
+    await stdio_server(app)
+
 if __name__ == "__main__":
-    import asyncio
-    asyncio.run(stdio_server(app))
+    # Run the async main function
+    asyncio.run(main())
