@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "bigquery-analyst": {
+      "command": "python",
+      "args": ["/Users/kennyprtm/Documents/GitHub/phoenix/claude_testing/server.py"],
+      "env": {}
+    }
+  }
+}
