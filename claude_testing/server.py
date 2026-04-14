@@ -26,8 +26,8 @@ from mcp.types import TextContent, Tool
 # CONFIG — replace these placeholders before running
 # ---------------------------------------------------------------------------
 
-GCP_PROJECT_ID   = "instant-binder-339918"        # e.g. "my-analytics-project"
-BQ_DATASET       = "bigquery-public-data"           # e.g. "reporting"
+GCP_PROJECT_ID   = "bigquery-public-data"        # e.g. "my-analytics-project"
+BQ_DATASET       = "austin_bikeshare"           # e.g. "reporting"
 SERVICE_ACCOUNT_KEY_PATH = "/Users/kennyprtm/Documents/instant-binder-339918-567de0b384a1.json"  # path to your SA key file
 
 # Safety limits
@@ -210,9 +210,15 @@ async def call_tool(name: str, arguments: dict[str, Any]) -> list[TextContent]:
 # ---------------------------------------------------------------------------
 
 async def main():
-    # Await the stdio server
-    await stdio_server(app)
+    # Use 'async with' to handle the setup and teardown of the streams
+    async with stdio_server() as (read_stream, write_stream):
+        # Now run the app using those streams
+        await app.run(
+            read_stream,
+            write_stream,
+            app.create_initialization_options()
+        )
 
 if __name__ == "__main__":
-    # Run the async main function
+    import asyncio
     asyncio.run(main())
